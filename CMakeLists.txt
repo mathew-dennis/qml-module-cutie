@@ -52,3 +52,6 @@ install(TARGETS qmlcutieplugin
 )
 
 install(DIRECTORY src/qml/Cutie DESTINATION "${CMAKE_INSTALL_LIBDIR}/qt${QT_VERSION_MAJOR}/qml")
+
+# Qt Quick Controls style (QT_QUICK_CONTROLS_STYLE=Cutie)
+install(DIRECTORY src/qml/QtQuick DESTINATION "${CMAKE_INSTALL_LIBDIR}/qt${QT_VERSION_MAJOR}/qml")
