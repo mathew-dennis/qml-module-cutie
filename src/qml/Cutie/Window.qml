@@ -10,19 +10,22 @@ Window {
     readonly property bool isMaximized: visibility === Window.Maximized
     readonly property bool isWindowed: visibility === Window.Windowed
 
-    readonly property bool _needsBackground: isWindowed || wideLayout
-    color: (_needsBackground && !_backgroundBlur.blurred) ? "black" : "transparent"
+    readonly property bool _needsBackgroundBlur: isWindowed || splitLayout
+    color: (_needsBackgroundBlur && !_backgroundBlur.blurred) ? "black" : "transparent"
 
     BackgroundBlur {
         id: _backgroundBlur
         window: root
-        enabled: root._needsBackground
+        enabled: root._needsBackgroundBlur
     }
 
     property Item initialPage: null
     property Item firstChildPage: null
-    property int wideLayoutBreakpoint: 800
-    readonly property bool wideLayout: width >= wideLayoutBreakpoint
+    property int layoutBreakpoint: 800
+    
+    property bool allowSplitLayout: true
+    readonly property bool splitLayout: allowSplitLayout && width >= layoutBreakpoint
+    
     readonly property CutiePageStack pageStack: _pageStack
 
     Component.onCompleted: {
@@ -35,18 +38,18 @@ Window {
         _syncRootPage()
     }
 
-    onWideLayoutChanged: _syncRootPage()
+    onSplitLayoutChanged: _syncRootPage()
 
     // Only the root page changes pane: left of the divider when wide,
     // index 0 of the stack when compact.
     function _syncRootPage() {
-        if (wideLayout && _pageStack.itemAt(0) === initialPage) {
+        if (splitLayout && _pageStack.itemAt(0) === initialPage) {
             _sidebar.addItem(_pageStack.takeItem(0))
             // apps may bind the root page's size to the window; pin it to the sidebar
             initialPage.width = Qt.binding(() => _sidebar.width)
             initialPage.height = Qt.binding(() => _sidebar.height)
         }
-        else if (!wideLayout && _sidebar.count > 0) {
+        else if (!splitLayout && _sidebar.count > 0) {
             _pageStack.clear()   // drop the detail history, compact starts at the root page
             _pageStack.insertItem(0, _sidebar.takeItem(0))
         }
@@ -61,7 +64,7 @@ Window {
     SwipeView {
         id: _sidebar
         interactive: false
-        visible: wideLayout
+        visible: splitLayout
         width: Math.min(360, Math.max(280, parent.width * 0.34))
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
     }
@@ -70,7 +73,7 @@ Window {
         x: _sidebar.width
         width: 1
         height: parent.height
-        visible: wideLayout
+        visible: splitLayout
         color: Atmosphere.secondaryAlphaColor
     }
 
@@ -78,13 +81,13 @@ Window {
     Item {
         id: _placeholder
         anchors.fill: _pageStack
-        visible: wideLayout && _pageStack.count === 0
+        visible: splitLayout && _pageStack.count === 0
     }
 
     CutiePageStack {
         id: _pageStack
         anchors.fill: parent
         clip: true   // keep the neighbouring page from drawing over the sidebar
-        anchors.leftMargin: wideLayout ? _sidebar.width + 1 : 0
+        anchors.leftMargin: splitLayout ? _sidebar.width + 1 : 0
     }
 }
