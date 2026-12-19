@@ -35,8 +35,7 @@ class BackgroundBlur
 
 	bool isBlurred() const
 	{
-		return m_enabled && isActive() &&
-		       (m_capabilities & capability_blur);
+		return m_blurred;
 	}
 
     signals:
@@ -55,6 +54,7 @@ class BackgroundBlur
 
 	QPointer<QWindow> m_window;
 	bool m_enabled = false;
+	bool m_blurred = false;
 	uint32_t m_capabilities = 0;
 	struct ::wl_surface *m_surface = nullptr;
 	struct ::ext_background_effect_surface_v1 *m_effect = nullptr;
