@@ -14,11 +14,8 @@ BackgroundBlur::BackgroundBlur()
 	: QWaylandClientExtensionTemplate<BackgroundBlur>(1)
 {
 	connect(this, &QWaylandClientExtension::activeChanged, this, [this]() {
-		if (!isActive() && (m_capabilities & capability_blur)) {
+		if (!isActive())
 			m_capabilities = 0;
-			if (m_enabled)
-				emit blurredChanged();
-		}
 		sync();
 	});
 }
@@ -51,21 +48,15 @@ void BackgroundBlur::setEnabled(bool enabled)
 {
 	if (m_enabled == enabled)
 		return;
-	const bool was = isBlurred();
 	m_enabled = enabled;
 	emit enabledChanged();
-	if (was != isBlurred())
-		emit blurredChanged();
 	sync();
 }
 
 void BackgroundBlur::ext_background_effect_manager_v1_capabilities(
 	uint32_t flags)
 {
-	const bool was = isBlurred();
 	m_capabilities = flags;
-	if (was != isBlurred())
-		emit blurredChanged();
 	sync();
 }
 
@@ -97,7 +88,14 @@ void BackgroundBlur::clearEffect()
 
 void BackgroundBlur::sync()
 {
-	if (!m_window || !m_window->handle() || !isBlurred()) {
+	const bool blurred =
+		m_enabled && isActive() && (m_capabilities & capability_blur);
+	if (m_blurred != blurred) {
+		m_blurred = blurred;
+		emit blurredChanged();
+	}
+
+	if (!m_window || !m_window->handle() || !m_blurred) {
 		const bool hadEffect = m_effect != nullptr;
 		clearEffect();
 		if (hadEffect && m_window && m_window->isExposed())
