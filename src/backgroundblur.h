@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QPointer>
+#include <QRect>
 #include <QWindow>
 #include <QtWaylandClient/QWaylandClientExtensionTemplate>
 
@@ -58,4 +59,5 @@ class BackgroundBlur
 	uint32_t m_capabilities = 0;
 	struct ::wl_surface *m_surface = nullptr;
 	struct ::ext_background_effect_surface_v1 *m_effect = nullptr;
+	QRect m_blurRect;
 };
