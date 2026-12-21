@@ -2,13 +2,10 @@
 
 #include <QEvent>
 #include <QGuiApplication>
+#include <QMargins>
 #include <QPlatformSurfaceEvent>
 #include <qpa/qplatformnativeinterface.h>
 #include <wayland-client.h>
-
-// Large enough to cover any window without resending regions on resize; the
-// compositor clips the blur region to the surface size per the protocol spec.
-static const int MAX_EXTENT = 100000;
 
 BackgroundBlur::BackgroundBlur()
 	: QWaylandClientExtensionTemplate<BackgroundBlur>(1)
@@ -70,7 +67,8 @@ bool BackgroundBlur::eventFilter(QObject *watched, QEvent *event)
 				clearEffect();
 			else
 				sync();
-		} else if (event->type() == QEvent::Expose) {
+		} else if (event->type() == QEvent::Expose ||
+			   event->type() == QEvent::Resize) {
 			sync();
 		}
 	}
@@ -84,6 +82,7 @@ void BackgroundBlur::clearEffect()
 		m_effect = nullptr;
 	}
 	m_surface = nullptr;
+	m_blurRect = QRect();
 }
 
 void BackgroundBlur::sync()
@@ -117,15 +116,25 @@ void BackgroundBlur::sync()
 		return;
 	}
 
-	if (m_surface == surface && m_effect)
+	const QMargins m = m_window->frameMargins();
+	const QRect blurRect(m.left(), m.top(), m_window->width(),
+			     m_window->height());
+
+	if (m_surface == surface && m_effect && m_blurRect == blurRect)
 		return;
 
-	clearEffect();
-	m_surface = surface;
-	m_effect = get_background_effect(surface);
+	if (m_surface != surface || !m_effect) {
+		clearEffect();
+		m_surface = surface;
+		m_effect = get_background_effect(surface);
+	}
+
+	m_blurRect = blurRect;
 
 	struct ::wl_region *region = wl_compositor_create_region(compositor);
-	wl_region_add(region, 0, 0, MAX_EXTENT, MAX_EXTENT);
+	if (!blurRect.isEmpty())
+		wl_region_add(region, blurRect.x(), blurRect.y(),
+			      blurRect.width(), blurRect.height());
 	ext_background_effect_surface_v1_set_blur_region(m_effect, region);
 	wl_region_destroy(region);
 
