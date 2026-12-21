@@ -3,6 +3,7 @@
 
 #include <QColor>
 #include <QGuiApplication>
+#include <QIcon>
 #include <QPalette>
 
 static void applyAtmosphereToPalette(AtmosphereModel *atm)
@@ -84,8 +85,17 @@ void CutiePlugin::initializeEngine(QQmlEngine *engine, const char *uri)
 	// Ensure CutieWindow gets an RGBA surface even if it starts opaque
 	// before Wayland blur capabilities arrive.
 	QQuickWindow::setDefaultAlphaBuffer(true);
-	QIcon::setThemeName(
-		qEnvironmentVariable("CUTIE_ICON_THEME", "cutie"));
+
+	const QString systemTheme = QIcon::themeName();
+	const QString requestedTheme = qEnvironmentVariable("CUTIE_ICON_THEME");
+	if (!requestedTheme.isEmpty()) {
+		QIcon::setThemeName(requestedTheme);
+	} else if (systemTheme.isEmpty()) {
+		QIcon::setThemeName(QStringLiteral("cutie"));
+	}
+	if (!systemTheme.isEmpty())
+		QIcon::setFallbackThemeName(systemTheme);
+
 	engine->addImageProvider("icon", &iconProvider);
 
 	// Publish the active Atmosphere colors to the standard Qt application
