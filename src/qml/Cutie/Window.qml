@@ -11,7 +11,14 @@ Window {
     readonly property bool isWindowed: visibility === Window.Windowed
 
     readonly property bool _needsBackgroundBlur: isWindowed || splitLayout
-    color: (_needsBackgroundBlur && !_backgroundBlur.blurred) ? "black" : "transparent"
+    color: "transparent"
+
+    Rectangle {
+        anchors.fill: parent
+        z: -1
+        color: "black"
+        visible: root._needsBackgroundBlur && !_backgroundBlur.blurred
+    }
 
     BackgroundBlur {
         id: _backgroundBlur
