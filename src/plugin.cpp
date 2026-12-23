@@ -86,15 +86,14 @@ void CutiePlugin::initializeEngine(QQmlEngine *engine, const char *uri)
 	// before Wayland blur capabilities arrive.
 	QQuickWindow::setDefaultAlphaBuffer(true);
 
-	const QString systemTheme = QIcon::themeName();
-	const QString requestedTheme = qEnvironmentVariable("CUTIE_ICON_THEME");
-	if (!requestedTheme.isEmpty()) {
-		QIcon::setThemeName(requestedTheme);
-	} else if (systemTheme.isEmpty()) {
-		QIcon::setThemeName(QStringLiteral("cutie"));
-	}
-	if (!systemTheme.isEmpty())
-		QIcon::setFallbackThemeName(systemTheme);
+	const QString desktop = qEnvironmentVariable("XDG_CURRENT_DESKTOP");
+	if (desktop.contains(QStringLiteral("GNOME"), Qt::CaseInsensitive) ||
+	    desktop.contains(QStringLiteral("KDE"), Qt::CaseInsensitive))
+		QIcon::setThemeName(qEnvironmentVariable("CUTIE_ICON_THEME",
+							 QIcon::themeName()));
+	else
+		QIcon::setThemeName(
+			qEnvironmentVariable("CUTIE_ICON_THEME", "cutie"));
 
 	engine->addImageProvider("icon", &iconProvider);
 
