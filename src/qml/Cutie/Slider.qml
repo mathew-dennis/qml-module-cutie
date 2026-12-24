@@ -1,8 +1,8 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import Cutie
 
-Slider {
+T.Slider {
     id: root
 
     leftPadding: 10

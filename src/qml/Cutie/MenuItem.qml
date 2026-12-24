@@ -1,15 +1,20 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Cutie
 import Cutie.Feedback
 
-MenuItem {
+T.MenuItem {
 	id: root
 	width: parent.width
 	padding: 15
 	bottomPadding: 10
+
+	implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
+	    implicitContentWidth + leftPadding + rightPadding)
+	implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
+	    implicitContentHeight + topPadding + bottomPadding)
 
     onTriggered: {
         CutieFeedback.trigger(Application.name, "button-pressed", {}, -1);

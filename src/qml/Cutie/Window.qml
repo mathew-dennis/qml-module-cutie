@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Window
 import Cutie
 
@@ -67,9 +67,14 @@ Window {
         id: toastHandler
     }
 
-    SwipeView {
+    T.SwipeView {
         id: _sidebar
         interactive: false
+        contentItem: ListView {
+            model: _sidebar.contentModel
+            interactive: false
+            orientation: ListView.Horizontal
+        }
         visible: splitLayout
         width: Math.min(360, Math.max(280, parent.width * 0.34))
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom }

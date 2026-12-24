@@ -1,10 +1,10 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Cutie
 
-Label {
+T.Label {
 	font.pixelSize: 15
 	font.family: "Lato"
 	color: Atmosphere.textColor

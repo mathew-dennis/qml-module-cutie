@@ -1,10 +1,10 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Cutie
 
-Menu {
+T.Menu {
 	id: root
 	x: 20
 	y: parent.height + 10
@@ -13,6 +13,23 @@ Menu {
 	dim: false
 	topPadding: 5
 	bottomPadding: 10
+	margins: 0
+
+	implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
+	    implicitContentWidth + leftPadding + rightPadding)
+	implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
+	    implicitContentHeight + topPadding + bottomPadding)
+
+	// used for Action entries
+	delegate: CutieMenuItem {}
+
+	contentItem: ListView {
+		implicitHeight: contentHeight
+		model: root.contentModel
+		currentIndex: root.currentIndex
+		interactive: contentHeight > height
+		clip: true
+	}
 
 	background: Rectangle {
 		id: backgroundRect

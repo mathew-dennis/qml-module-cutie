@@ -1,16 +1,21 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Window
 import Qt5Compat.GraphicalEffects
 import Cutie
 
-Page {
+T.Page {
     background: null
 
-    readonly property Item pageContainer: SwipeView.view
+    implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
+        implicitContentWidth + leftPadding + rightPadding)
+    implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
+        implicitContentHeight + topPadding + bottomPadding)
 
-    property bool backNavigation: SwipeView.index > 0
-    property bool isCurrentItem: SwipeView.isCurrentItem
+    readonly property Item pageContainer: T.SwipeView.view
+
+    property bool backNavigation: T.SwipeView.index > 0
+    property bool isCurrentItem: T.SwipeView.isCurrentItem
     property bool swipeNavigationEnabled: true
     property bool isReady: false
 

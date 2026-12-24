@@ -1,10 +1,25 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import Cutie
 
-SwipeView {
+T.SwipeView {
     id: _stackView
     anchors.fill: parent
+
+    contentItem: ListView {
+        model: _stackView.contentModel
+        currentIndex: _stackView.currentIndex
+        interactive: _stackView.interactive
+        focus: _stackView.focus
+        orientation: ListView.Horizontal
+        snapMode: ListView.SnapOneItem
+        boundsBehavior: Flickable.StopAtBounds
+        highlightRangeMode: ListView.StrictlyEnforceRange
+        preferredHighlightBegin: 0
+        preferredHighlightEnd: 0
+        highlightMoveDuration: 250
+        maximumFlickVelocity: 4 * width
+    }
     interactive: currentItem ? currentItem.swipeNavigationEnabled : true
 
     Timer {

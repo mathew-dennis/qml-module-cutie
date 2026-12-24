@@ -1,11 +1,11 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Cutie
 import Cutie.Feedback
 
-Button {
+T.Button {
     id: root
     property string buttonText
     property alias color: backgroundRect.color
@@ -14,6 +14,15 @@ Button {
     font.family: "Lato"
     height: contentLabel.height + 10
     padding: 5
+    spacing: 6
+    icon.width: 24
+    icon.height: 24
+    icon.color: Atmosphere.textColor
+
+    implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
+        implicitContentWidth + leftPadding + rightPadding)
+    implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
+        implicitContentHeight + topPadding + bottomPadding)
 
     onIconChanged: {
         if (icon.name) {

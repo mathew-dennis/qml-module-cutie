@@ -1,10 +1,10 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import QtQuick.Effects
 import Cutie
 import Cutie.Feedback
 
-Button {
+T.Button {
 	id: root
 	width: parent.width
 	property string subText: ""
@@ -34,6 +34,11 @@ Button {
 	bottomPadding: 10
 	leftPadding: 0
 	rightPadding: 0
+
+	implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
+	    implicitContentWidth + leftPadding + rightPadding)
+	implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
+	    implicitContentHeight + topPadding + bottomPadding)
 
 	onPressAndHold: {
 		if (menu) {

@@ -1,8 +1,8 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Templates as T
 import Cutie
 
-Switch {
+T.Switch {
     id: root
     leftPadding: 10
     rightPadding: 10
@@ -10,6 +10,8 @@ Switch {
     bottomPadding: 5
     height: 40
     width: 75
+    implicitWidth: 75
+    implicitHeight: 40
 
     background: Rectangle {
         anchors.centerIn: parent
