@@ -10,11 +10,11 @@ Rectangle {
     signal toggled()
 
     property int padding: 20
-    property int rightMargin: 0
+    property int rightMargin: 10
     property int spacing: 16
     property alias textSpacing: labels.spacing
     property bool titleBold: true
-    property real subTextOpacity: 0.6
+    property real subTextOpacity: 0.9
 
     width: parent ? parent.width - 32 : implicitWidth
     anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
