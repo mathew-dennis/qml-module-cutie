@@ -18,3 +18,7 @@ CutieTextField 1.0 TextField.qml
 CutieSearchBox 1.0 SearchBox.qml
 CutieListView 1.0 ListView.qml
 CutieLabel 1.0 Label.qml
+
+CutieContainer 1.0 Container.qml
+CutieToggleCard 1.0 ToggleCard.qml
+CutieToggleMicroCard 1.0 ToggleMicroCard.qml
